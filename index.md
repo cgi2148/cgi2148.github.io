@@ -32,16 +32,16 @@ permalink: /
 
 ## EXPERIENCE
 
-- **YonHapNews TV** (2019~2020)  
+- **YonHapNews TV** (2019.08~2020.05)  
   Camera Reporter(Assistant)
 
-- **Mustree** (2024~2025)  
+- **Mustree** (2024.07~2025.07)  
   AI Consultant
 
-- **Newruns** (2025~2026)  
+- **Newruns** (2025.07~2026.06)  
   Data Scientist/ AI Engineer
 
-- **TeamSparta** (2026~)  
+- **TeamSparta** (2026.10~2027.01)  
   HRD Operations Manager
 
 ## PUBLICATIONS
