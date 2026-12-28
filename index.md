@@ -8,7 +8,7 @@ permalink: /
 
 - **건국대학교 데이터사이언스학과 석사 졸업*  
 
-**Email:** cgi2148@gmail.com  
+**Email:** cgi2148@naver.com  
 **Phone:** +82-10-4728-2148  
 **LinkedIn:** [LinkedIn](https://www.linkedin.com/in/%EA%B4%91%EC%9D%BC-%EC%B5%9C-7b1bab355/)  
 **Website:** [cgi2148.github.io](https://cgi2148.github.io)  
