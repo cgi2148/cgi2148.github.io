@@ -214,6 +214,7 @@
       return el('li', { className: b.parent ? 'child' : '' }, [
         el('span', { className: 'grow' }, [b.name, el('small', { textContent: '글 ' + inBoards([b.slug]).length + '개 · ' + b.slug })]),
         el('a', { href: '#new=' + b.slug, textContent: '글쓰기' }),
+        el('button', { type: 'button', textContent: '이름 변경', onclick: function () { openRename(b); } }),
         el('button', { type: 'button', className: 'danger', textContent: '삭제', onclick: function () { removeBoard(b); } })
       ]);
     }));
@@ -280,6 +281,27 @@
     }, '게시판을 삭제하고 있습니다.', '게시판을 삭제했습니다.' + LIVE)) go('#boards');
   }
   function write(list) { return '[\n' + list.map(function (b) { return '  ' + JSON.stringify(b); }).join(',\n') + '\n]\n'; }
+
+  var renaming = null;
+  function openRename(target) {
+    renaming = target;
+    $('r-name').value = target.name;
+    $('rename').showModal();
+    $('r-name').select();
+  }
+  $('r-cancel').addEventListener('click', function () { $('rename').close(); });
+  $('rename-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var target = renaming, name = $('r-name').value.trim();
+    $('rename').close();
+    if (!name) return say('게시판 이름을 입력해 주세요.', true);
+    if (name === target.name) return;
+    if (boards.some(function (b) { return b !== target && b.name === name; })) return say('같은 이름의 게시판이 있습니다. 다른 이름을 입력해 주세요.', true);
+    if (await run(async function () {
+      var next = boards.map(function (b) { return b === target ? Object.assign({}, b, { name: name }) : b; });
+      await commit('게시판 이름 변경: ' + target.name + ' → ' + name, [{ path: BOARDS, text: write(next) }]); await load();
+    }, '게시판 이름을 바꾸고 있습니다.', '게시판 이름을 바꿨습니다.' + LIVE)) go('#boards');
+  });
 
   $('board-form').addEventListener('submit', async function (e) {
     e.preventDefault();

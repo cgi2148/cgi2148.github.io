@@ -29,3 +29,4 @@
 .admin dialog::backdrop { background: rgba(0, 0, 0, 0.4); }
 .admin dialog .actions { justify-content: flex-end; }
 @media (max-width: 576px) { .admin .pair { grid-template-columns: 1fr; gap: 0; } }
+@media (max-width: 576px) { .admin .rows li { flex-wrap: wrap; } .admin .rows .grow { flex-basis: 100%; } }
