@@ -1,8 +1,8 @@
 [
-  { "slug": "teamsparta", "name": "TeamSparta" },
-  { "slug": "personal", "name": "개인 프로젝트" },
-  { "slug": "newruns", "name": "Newruns" },
-  { "slug": "mustree", "name": "Mustree" },
-  { "slug": "konkuk", "name": "Konkuk" },
-  { "slug": "project", "name": "Project", "parent": "konkuk" }
+  {"slug":"personal","name":"개인 프로젝트"},
+  {"slug":"teamsparta","name":"TeamSparta"},
+  {"slug":"newruns","name":"Newruns"},
+  {"slug":"mustree","name":"Mustree"},
+  {"slug":"konkuk","name":"Konkuk"},
+  {"slug":"project","name":"Project","parent":"konkuk"}
 ]
