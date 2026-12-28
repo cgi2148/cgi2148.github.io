@@ -1,0 +1,8 @@
+[
+  { "slug": "teamsparta", "name": "팀스파르타" },
+  { "slug": "personal", "name": "개인 프로젝트" },
+  { "slug": "newruns", "name": "Newruns" },
+  { "slug": "mustree", "name": "Mustree" },
+  { "slug": "konkuk", "name": "Konkuk" },
+  { "slug": "project", "name": "Project", "parent": "konkuk" }
+]

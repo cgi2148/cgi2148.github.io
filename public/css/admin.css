@@ -1,0 +1,31 @@
+.admin label { display: block; margin: 16px 0 4px; font-size: 0.9em; color: #444; }
+.admin .check { display: flex; gap: 8px; align-items: center; }
+.admin input:not([type=checkbox]), .admin select, .admin textarea { width: 100%; padding: 8px 10px; font: inherit; font-size: 16px; color: #222; background: #fff; border: 1px solid #999; border-radius: 4px; }
+.admin textarea { font-family: Menlo, Consolas, monospace; font-size: 14px; line-height: 1.6; resize: vertical; }
+.admin #filter { max-width: 320px; }
+.admin button { padding: 6px 14px; font: inherit; font-size: 0.9em; color: #222; background: #fff; border: 1px solid #999; border-radius: 4px; cursor: pointer; }
+.admin button.primary { color: #fff; background: #222; border-color: #222; }
+.admin button.danger { color: #b02a37; border-color: #b02a37; }
+.admin button:disabled { opacity: 0.5; cursor: default; }
+.admin :focus-visible { outline: 2px solid #0366d6; outline-offset: 2px; }
+.admin form > .primary { margin: 16px 0; }
+.admin h2 { margin: 32px 0 8px; font-size: 1.3em; }
+.admin .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.admin .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.admin #edit-delete { margin-left: auto; }
+.admin-nav { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; border-bottom: 1px solid #ccc; padding-bottom: 10px; }
+.admin-nav a[aria-current] { color: #222; font-weight: bold; }
+.admin-nav #lock { margin-left: auto; }
+.admin .rows { list-style: none; margin: 16px 0; padding: 0; }
+.admin .rows li { display: flex; gap: 12px; align-items: center; margin: 0; padding: 10px 0; border-bottom: 1px solid #eee; }
+.admin .rows .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.admin .rows small { display: block; color: #666; }
+.admin .rows .child { padding-left: 24px; }
+.admin .rows a { white-space: nowrap; }
+.admin #status { min-height: 1.6em; }
+.admin #status.error { color: #b02a37; }
+.admin iframe { width: 100%; height: 520px; border: 1px solid #ccc; border-radius: 4px; }
+.admin dialog { width: min(460px, 92vw); border: 1px solid #999; border-radius: 6px; padding: 8px 24px; }
+.admin dialog::backdrop { background: rgba(0, 0, 0, 0.4); }
+.admin dialog .actions { justify-content: flex-end; }
+@media (max-width: 576px) { .admin .pair { grid-template-columns: 1fr; gap: 0; } }

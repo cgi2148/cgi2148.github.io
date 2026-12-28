@@ -2,183 +2,45 @@
 	<div class='sidebar-brand'>
 		<a href="/">{{ site.title }}</a>
 	</div>
-	<p class="lead">{{ site.description }}</p>
-	{%- if social.github -%}
-		<a rel="me" href="https://github.com/{{ social.github | cgi_escape | escape }}" title="{{ social.github | escape }}">
-			<svg class="svg-icon grey">
-				<use xlink:href="{{ '/assets/minima-social-icons.svg#github' | relative_url }}" />
-			</svg></a></li>
-	{%- endif -%}
 </div>
 
 <div class="sidebar-item sidebar-nav">
 	<ul class="nav">
 		<li>
-			<a class="nav-item" href="/all-posts">전체 글 목록</a>
+			<a class="nav-item" href="/all-posts/">전체 글 목록</a>
 		</li>
 	</ul>
 </div>
 
+{%- comment -%} 게시판 목록은 _data/boards.json에서 관리합니다. {%- endcomment -%}
 <div class="sidebar-item sidebar-nav">
 	<ul class="nav">
 		<li class="nav-title">게시판</li>
-		{% for category in site.categories %}
-			{% assign cat_name = category | first %}
-			{% if cat_name == "konkuk" %}
-				{% assign rag_posts = "" | split: "" %}
-				{% for post in site.posts %}
-					{% if post.categories contains "rag" %}
-						{% assign rag_posts = rag_posts | push: post %}
-					{% endif %}
-				{% endfor %}
-				
-				{% assign rag_code_posts = "" | split: "" %}
-				{% for post in site.posts %}
-					{% if post.categories contains "rag-code" %}
-						{% assign rag_code_posts = rag_code_posts | push: post %}
-					{% endif %}
-				{% endfor %}
-				
-				{% assign mcp_posts = "" | split: "" %}
-				{% for post in site.posts %}
-					{% if post.categories contains "mcp" %}
-						{% assign mcp_posts = mcp_posts | push: post %}
-					{% endif %}
-				{% endfor %}
-				
-				{% assign data_science_posts = "" | split: "" %}
-				{% for post in site.posts %}
-					{% if post.categories contains "data-science" %}
-						{% assign data_science_posts = data_science_posts | push: post %}
-					{% endif %}
-				{% endfor %}
-				
-				{% assign project_posts = "" | split: "" %}
-				{% for post in site.posts %}
-					{% if post.categories contains "project" %}
-						{% assign project_posts = project_posts | push: post %}
-					{% endif %}
-				{% endfor %}
-				
-				{% assign total_konkuk_posts = rag_posts.size | plus: rag_code_posts.size | plus: mcp_posts.size | plus: data_science_posts.size | plus: project_posts.size %}
-				<li>
-					<a class="nav-item parent-category" href="{{ root_url }}/{{ site.category_dir }}#{{ cat_name }}" data-category="{{ cat_name }}">
-						<span class="name">Konkuk</span>
-						<span class="badge">{{ total_konkuk_posts }}</span>
-					</a>
-					{% if rag_posts.size > 0 %}
-						<li class="subcategory">
-							<a class="nav-item" href="{{ root_url }}/{{ site.category_dir }}#rag" data-category="rag">
-								<span class="arrow">└</span>
-								<span class="name">RAG</span>
-								<span class="badge">{{ rag_posts.size }}</span>
-							</a>
-						</li>
-					{% endif %}
-					{% if rag_code_posts.size > 0 %}
-						<li class="subcategory">
-							<a class="nav-item" href="{{ root_url }}/{{ site.category_dir }}#rag-code" data-category="rag-code">
-								<span class="arrow">└</span>
-								<span class="name">RAG-소스코드</span>
-								<span class="badge">{{ rag_code_posts.size }}</span>
-							</a>
-						</li>
-					{% endif %}
-					{% if mcp_posts.size > 0 %}
-						<li class="subcategory">
-							<a class="nav-item" href="{{ root_url }}/{{ site.category_dir }}#mcp" data-category="mcp">
-								<span class="arrow">└</span>
-								<span class="name">MCP</span>
-								<span class="badge">{{ mcp_posts.size }}</span>
-							</a>
-						</li>
-					{% endif %}
-					<li class="subcategory">
-						<a class="nav-item" href="{{ root_url }}/{{ site.category_dir }}#data-science" data-category="data-science">
-							<span class="arrow">└</span>
-							<span class="name">Data Science</span>
-							<span class="badge">{{ data_science_posts.size }}</span>
-						</a>
-					</li>
-					<li class="subcategory">
-						<a class="nav-item" href="{{ root_url }}/{{ site.category_dir }}#project" data-category="project">
-							<span class="arrow">└</span>
-							<span class="name">Project</span>
-							<span class="badge">{{ project_posts.size }}</span>
-						</a>
-					</li>
-				</li>
-			{% elsif cat_name == "mustree" %}
-				{% assign mustree_posts = "" | split: "" %}
-				{% for post in site.posts %}
-					{% if post.categories contains "mustree" or post.category == "mustree" %}
-						{% assign mustree_posts = mustree_posts | push: post %}
-					{% endif %}
-				{% endfor %}
-				<li>
-					<a class="nav-item" href="{{ root_url }}/{{ site.category_dir }}#{{ cat_name }}" data-category="{{ cat_name }}">
-						<span class="name">Mustree</span>
-						<span class="badge">{{ mustree_posts.size }}</span>
-					</a>
-				</li>
-			{% elsif cat_name == "newruns" %}
-				{% assign newruns_posts = "" | split: "" %}
-				{% for post in site.posts %}
-					{% if post.categories contains "newruns" or post.category == "newruns" %}
-						{% assign newruns_posts = newruns_posts | push: post %}
-					{% endif %}
-				{% endfor %}
-				<li>
-					<a class="nav-item" href="{{ root_url }}/{{ site.category_dir }}#{{ cat_name }}" data-category="{{ cat_name }}">
-						<span class="name">Newruns</span>
-						<span class="badge">{{ newruns_posts.size }}</span>
-					</a>
-				</li>
-			{% elsif cat_name != "rag" and cat_name != "rag-code" and cat_name != "mcp" and cat_name != "data-science" and cat_name != "project" %}
-				<li>
-					<a class="nav-item" href="{{ root_url }}/{{ site.category_dir }}#{{ cat_name }}" data-category="{{ cat_name }}">
-						<span class="name">{{ cat_name }}</span>
-						<span class="badge">{{ category | last | size }}</span>
-					</a>
-				</li>
-			{% endif %}
-		{% endfor %}
+		{%- for board in site.data.boards -%}
+		{%- unless board.parent -%}
+		<li>
+			<a class="nav-item" href="/category/#{{ board.slug }}" data-category="{{ board.slug }}">
+				<span class="name">{{ board.name | escape }}</span>
+				<span class="badge">{{ site.categories[board.slug] | size }}</span>
+			</a>
+		</li>
+		{%- for child in site.data.boards -%}
+		{%- if child.parent == board.slug -%}
+		<li class="subcategory">
+			<a class="nav-item" href="/category/#{{ child.slug }}" data-category="{{ child.slug }}" data-parent="{{ board.slug }}">
+				<span class="arrow">└</span>
+				<span class="name">{{ child.name | escape }}</span>
+				<span class="badge">{{ site.categories[child.slug] | size }}</span>
+			</a>
+		</li>
+		{%- endif -%}
+		{%- endfor -%}
+		{%- endunless -%}
+		{%- endfor -%}
 	</ul>
 </div>
 
 <div class="sidebar-item sidebar-footer">
+	<p><a href="/admin/">관리</a></p>
 	<p>Powered by <a href="https://github.com/jekyll/jekyll">Jekyll</a></p>
 </div>
-
-<script>
-function updateActiveCategory() {
-	var hash = window.location.hash.substring(1);
-	if (hash) {
-		// 모든 nav-item에서 active 클래스 제거
-		var navItems = document.querySelectorAll('.nav-item');
-		for (var i = 0; i < navItems.length; i++) {
-			navItems[i].classList.remove('active');
-		}
-		
-		// 현재 카테고리에 해당하는 nav-item에 active 클래스 추가
-		var activeItem = document.querySelector('.nav-item[data-category="' + hash + '"]');
-		if (activeItem) {
-			activeItem.classList.add('active');
-			
-			// 만약 하위 카테고리가 선택되었다면 상위 카테고리(konkuk)도 활성화
-			if (hash === 'rag' || hash === 'rag-code' || hash === 'mcp' || hash === 'data-science' || hash === 'project') {
-				var parentItem = document.querySelector('.nav-item[data-category="konkuk"]');
-				if (parentItem) {
-					parentItem.classList.add('active');
-				}
-			}
-		}
-	}
-}
-
-// 페이지 로드 시 실행
-document.addEventListener('DOMContentLoaded', updateActiveCategory);
-
-// URL 해시가 변경될 때마다 실행
-window.addEventListener('hashchange', updateActiveCategory);
-</script>

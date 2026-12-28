@@ -1,95 +1,24 @@
 <article class="post">
 	<header class="post-header home">
-		<div class="post-title">Categories</div>
+		<div class="post-title" id="board-title">Categories</div>
 	</header>
 
+	<p class="admin-links" data-admin hidden>
+		<a id="board-write" href="/admin/#new">글쓰기</a>
+		<a href="/admin/#boards">게시판 관리</a>
+	</p>
+
 	<div class="post-content">
-		{%- if site.posts.size > 0 -%}
 		<ul class="post-list" id="post-list">
 			{%- for post in site.posts -%}
-			<li class="post-list-item" data-category="{% if post.categories %}{{ post.categories | join: ' ' }}{% else %}{{ post.category }}{% endif %}">
-				{%- assign date_format = "%Y/%m/%d" -%}
-				<span class="post-date">{{ post.date | date: date_format }}</span>
+			<li class="post-list-item" data-category="{{ post.categories | join: ' ' }}">
+				<span class="post-date">{{ post.date | date: "%Y/%m/%d" }}</span>
 				<a class="post-link" href="{{ post.url | relative_url }}">
 					{{ post.title | escape }}
 				</a>
-				{% if post.categories contains "rag" %}
-					<span class="post-subcategory">[RAG]</span>
-				{% endif %}
 			</li>
 			{%- endfor -%}
 		</ul>
-		{%- endif -%}
+		<p id="board-empty" hidden>아직 글이 없습니다.</p>
 	</div>
 </article>
-
-<script src="/public/js/jquery-3.4.1.slim.min.js"></script>
-<script>
-	function filterPosts() {
-		var hash = window.location.hash.substring(1);
-		if (hash) {
-			// 제목 업데이트
-			var title = hash;
-			if (hash === 'konkuk') title = 'Konkuk';
-			else if (hash === 'mustree') title = 'Mustree';
-			else if (hash === 'newruns') title = 'Newruns';
-			else if (hash === 'rag') title = 'RAG';
-			else if (hash === 'rag-code') title = 'RAG-소스코드';
-			else if (hash === 'mcp') title = 'MCP';
-			else if (hash === 'data-science') title = 'Data Science';
-			else if (hash === 'project') title = 'Project';
-			else title = hash.charAt(0).toUpperCase() + hash.slice(1); // 기본적으로 첫 글자를 대문자로
-			$('.post-title').text(title);
-
-			// 게시물 필터링
-			$('.post-list-item').each(function() {
-				var categories = $(this).data('category').split(' ');
-				var show = false;
-				
-				if (hash === 'konkuk') {
-					// Konkuk 카테고리일 때는 konkuk, rag, rag-code, mcp, data-science, 또는 project 카테고리가 포함된 모든 게시물 표시
-					for (var i = 0; i < categories.length; i++) {
-						if (categories[i] === 'konkuk' || categories[i] === 'rag' || categories[i] === 'rag-code' || 
-							categories[i] === 'mcp' || categories[i] === 'data-science' || categories[i] === 'project') {
-							show = true;
-							break;
-						}
-					}
-					$(this).toggle(show);
-				} else if (hash === 'newruns') {
-					// Newruns 카테고리일 때는 newruns 카테고리가 포함된 게시물만 표시
-					show = categories.indexOf('newruns') !== -1;
-					$(this).toggle(show);
-				} else if (hash === 'rag') {
-					show = categories.indexOf('rag') !== -1;
-					$(this).toggle(show);
-				} else if (hash === 'rag-code') {
-					show = categories.indexOf('rag-code') !== -1;
-					$(this).toggle(show);
-				} else if (hash === 'mcp') {
-					show = categories.indexOf('mcp') !== -1;
-					$(this).toggle(show);
-				} else if (hash === 'data-science') {
-					show = categories.indexOf('data-science') !== -1;
-					$(this).toggle(show);
-				} else if (hash === 'project') {
-					show = categories.indexOf('project') !== -1;
-					$(this).toggle(show);
-				} else {
-					show = categories.indexOf(hash) !== -1;
-					$(this).toggle(show);
-				}
-			});
-		}
-	}
-
-	// 페이지 로드 시 실행
-	$(document).ready(function() {
-		filterPosts();
-		
-		// URL 해시가 변경될 때마다 실행
-		$(window).on('hashchange', function() {
-			filterPosts();
-		});
-	});
-</script>
