@@ -8,7 +8,7 @@
   var PIN_SALT = '6962eed1498ef825ab68f1d80f5e1361';
   var PIN_HASH = '6ea4fccc0c2af23533d091b42c22c0fe6a7e435d5401eb0f0fdcd552d25403a0';
   var $ = function (id) { return document.getElementById(id); };
-  var token = '', head = '', boards = [], posts = [], blobs = {}, editing = null, images = [], busy = false, dirty = false, keep = false, answer = null, pin = '';
+  var token = '', head = '', boards = [], posts = [], blobs = {}, editing = null, images = [], busy = false, dirty = false, keep = false, answer = null, pin = '', original = null;
 
   /* ---------- 공통 ---------- */
   function say(text, error) { $('status').textContent = text || ''; $('status').classList.toggle('error', !!error); }
@@ -129,6 +129,7 @@
     var config = files.find(function (f) { return f.path === BOARDS; });
     if (!config) throw new Error('게시판 설정 파일(' + BOARDS + ')이 저장소에 없습니다.');
     boards = JSON.parse(blobs[config.sha]);
+    original = null;
     posts = files.filter(function (f) { return f !== config; }).map(function (f) { return parse(f.path, blobs[f.sha]); })
       .sort(function (a, b) { return localDate(b.date).localeCompare(localDate(a.date)); });
   }
@@ -212,15 +213,38 @@
     options($('b-parent'), [['', '없음']], boards.filter(function (b) { return !b.parent; }));
     $('boards').replaceChildren.apply($('boards'), ordered().map(function (b) {
       return el('li', { className: b.parent ? 'child' : '' }, [
+        el('span', { className: 'order' }, [arrow(b, -1), arrow(b, 1)]),
         el('span', { className: 'grow' }, [b.name, el('small', { textContent: '글 ' + inBoards([b.slug]).length + '개 · ' + b.slug })]),
         el('a', { href: '#new=' + b.slug, textContent: '글쓰기' }),
         el('button', { type: 'button', textContent: '이름 변경', onclick: function () { openRename(b); } }),
         el('button', { type: 'button', className: 'danger', textContent: '삭제', onclick: function () { removeBoard(b); } })
       ]);
     }));
+    $('order-actions').hidden = !original;
+  }
+  /* 순서는 화면에서 먼저 바꾸고 '순서 저장'을 누를 때 한 번에 커밋한다. original은 저장된 순서다. */
+  function neighbor(b, step) {
+    var same = boards.filter(function (x) { return (x.parent || '') === (b.parent || ''); });
+    return same[same.indexOf(b) + step];
+  }
+  function arrow(b, step) {
+    return el('button', { type: 'button', textContent: step < 0 ? '↑' : '↓', ariaLabel: b.name + (step < 0 ? ' 위로' : ' 아래로'),
+      id: 'move-' + b.slug + (step < 0 ? '-up' : '-down'), disabled: !neighbor(b, step), onclick: function () { move(b, step); } });
+  }
+  function move(b, step) {
+    var other = neighbor(b, step);
+    if (!other) return;
+    if (!original) original = boards;
+    boards = boards.map(function (x) { return x === b ? other : x === other ? b : x; });
+    if (boards.every(function (x, i) { return x === original[i]; })) { boards = original; original = null; }
+    dirty = !!original;
+    say(''); showBoards();
+    var id = 'move-' + b.slug, first = $(id + (step < 0 ? '-up' : '-down'));
+    (first.disabled ? $(id + (step < 0 ? '-down' : '-up')) : first).focus();
   }
   function route() {
     if ($('app').hidden) return;
+    if (original) { boards = original; original = null; }
     var parts = location.hash.slice(1).split('='), name = parts[0] || 'posts', value = '';
     try { value = decodeURIComponent((parts[1] || '').replace(/\+/g, ' ')).normalize('NFC'); } catch (e) { /* 잘못된 주소는 목록으로 */ }
     var post = posts.find(function (p) { return p.path.normalize('NFC') === value; });
@@ -281,6 +305,13 @@
     }, '게시판을 삭제하고 있습니다.', '게시판을 삭제했습니다.' + LIVE)) go('#boards');
   }
   function write(list) { return '[\n' + list.map(function (b) { return '  ' + JSON.stringify(b); }).join(',\n') + '\n]\n'; }
+
+  $('order-save').addEventListener('click', async function () {
+    if (await run(async function () {
+      await commit('게시판 순서 변경', [{ path: BOARDS, text: write(boards) }]); await load();
+    }, '순서를 저장하고 있습니다.', '순서를 저장했습니다.' + LIVE)) go('#boards');
+  });
+  $('order-reset').addEventListener('click', function () { go('#boards'); });
 
   var renaming = null;
   function openRename(target) {
@@ -388,7 +419,7 @@
   });
   function leave(work) {
     return function () {
-      if (dirty && !confirm('저장하지 않은 글이 있습니다. 나갈까요?')) return;
+      if (dirty && !confirm('저장하지 않은 내용이 있습니다. 나갈까요?')) return;
       dirty = false; work();
     };
   }
@@ -399,7 +430,7 @@
   window.addEventListener('beforeunload', function (e) { if (dirty) e.preventDefault(); });
   var last = location.hash;
   window.addEventListener('hashchange', function () {
-    if (dirty && !confirm('저장하지 않은 글이 있습니다. 이동할까요?')) { history.replaceState(null, '', last || '#posts'); return; }
+    if (dirty && !confirm('저장하지 않은 내용이 있습니다. 이동할까요?')) { history.replaceState(null, '', last || '#posts'); return; }
     last = location.hash; if (!busy && !keep) say(''); keep = false; route();
   });
 

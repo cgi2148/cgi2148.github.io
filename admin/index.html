@@ -72,6 +72,10 @@ csp: "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' ht
 
 		<section id="view-boards" hidden>
 			<ul id="boards" class="rows"></ul>
+			<p class="actions" id="order-actions" hidden>
+				<button type="button" class="primary" id="order-save">순서 저장</button>
+				<button type="button" id="order-reset">되돌리기</button>
+			</p>
 			<form id="board-form">
 				<h2>게시판 만들기</h2>
 				<label for="b-name">이름</label>
