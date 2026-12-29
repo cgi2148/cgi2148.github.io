@@ -6,8 +6,6 @@ permalink: /
 
 ## ABOUT ME
 
-- **건국대학교 데이터사이언스학과 석사 졸업*  
-
 **Email:** cgi2148@naver.com  
 **Phone:** +82-10-4728-2148  
 **LinkedIn:** [LinkedIn](https://www.linkedin.com/in/kwangil-choi-7b1bab355/)  
