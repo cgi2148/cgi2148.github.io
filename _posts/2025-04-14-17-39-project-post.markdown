@@ -2,7 +2,8 @@
 layout: post
 title:  "MCP 기반 금융 확률 분석 시스템 개발기 1"
 date:   2025-04-14 17:39:00 +0900
-categories: [konkuk, project]
+categories: [konkuk]
+permalink: /konkuk/project/2025/04/14/17-39-project-post/
 --- 
 # 📊 MCP 기반 금융 확률 분석 시스템 개발기 1
 
